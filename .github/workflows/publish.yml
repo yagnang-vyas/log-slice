@@ -1,0 +1,70 @@
+name: Publish
+
+# Builds the sdist and wheel and uploads them to PyPI with Trusted Publishing
+# (OIDC) when a version tag is pushed. No PyPI API token is stored in the repository.
+#
+# One-time PyPI setup: add a trusted publisher for project "logslice" with owner
+# yagnang-vyas, repository log-slice, workflow publish.yml and environment pypi.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: mypy
+      - run: pytest
+
+  build:
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - name: Assert tag matches built version
+        shell: bash
+        run: |
+          WHEEL=$(ls dist/*.whl)
+          VERSION=$(python -c "import pathlib,sys; print(pathlib.Path(sys.argv[1]).name.split('-')[1])" "$WHEEL")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match built version v$VERSION"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    name: Upload to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/logslice
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
