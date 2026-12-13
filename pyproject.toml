@@ -34,6 +34,7 @@ dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10", "build>=1.2"]
 Homepage = "https://github.com/yagnang-vyas/log-slice"
 Repository = "https://github.com/yagnang-vyas/log-slice"
 Issues = "https://github.com/yagnang-vyas/log-slice/issues"
+Changelog = "https://github.com/yagnang-vyas/log-slice/blob/main/CHANGELOG.md"
 
 [project.scripts]
 logslice = "logslice.cli:main"
@@ -70,6 +71,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF"]
 
 [tool.mypy]
 python_version = "3.11"
+platform = "linux"
 strict = true
 files = ["src"]
 
