@@ -69,13 +69,13 @@ Other formats (logfmt, custom regex) are planned. See the [roadmap](docs/ROADMAP
 
 ## Installation
 
-LogSlice needs Python 3.11 or newer. It is not published to PyPI yet. Install from the repository:
+LogSlice needs Python 3.11 or newer. Install it from PyPI:
 
 ```bash
-pipx install git+https://github.com/yagnang-vyas/log-slice.git
+pipx install logslice
 ```
 
-or from a clone, in a virtual environment:
+or with `pip install logslice`. To work on it, use a clone in a virtual environment:
 
 ```bash
 git clone https://github.com/yagnang-vyas/log-slice.git

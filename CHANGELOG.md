@@ -5,18 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-14
 
 ### Added
 
 - Tag-triggered GitHub Actions **Publish** workflow that re-runs lint, type checks and tests, builds
   the sdist and wheel, and uploads them to PyPI with Trusted Publishing (OIDC).
 - `Changelog` project URL in the package metadata.
-
-## [0.1.0] - Unreleased
-
-### Added
-
 - JSON Lines and nginx/Apache access log parsers, with automatic format detection (override with
   `--format`).
 - Plain and gzip input; gzip is detected from file contents, and truncated files load what was
